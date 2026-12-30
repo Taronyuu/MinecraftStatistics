@@ -6,6 +6,13 @@ mysql:
     username: username
     password: password
     table: stats
+    # TLS/SSL mode: REQUIRED (enforce encryption, recommended; MySQL 8 supports it out of the box),
+    # PREFERRED or DISABLED. If your database does not support TLS, set this to DISABLED and also
+    # set allowPublicKeyRetrieval to true below, otherwise caching_sha2_password login will fail.
+    sslmode: REQUIRED
+    # Allow the client to request the server RSA public key over a non-TLS link. Only needed when
+    # sslmode is DISABLED and the account uses caching_sha2_password. Less secure; keep false when possible.
+    allowPublicKeyRetrieval: false
 
 #Time between updates for all online players in seconds
 #(online status is updated immediately)
