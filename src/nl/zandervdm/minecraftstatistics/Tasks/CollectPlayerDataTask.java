@@ -1,6 +1,6 @@
 package nl.zandervdm.minecraftstatistics.Tasks;
 
-import com.sun.org.apache.xpath.internal.operations.Bool;
+
 import nl.zandervdm.minecraftstatistics.Classes.MySQL;
 import nl.zandervdm.minecraftstatistics.Main;
 import org.bukkit.Bukkit;

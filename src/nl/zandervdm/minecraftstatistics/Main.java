@@ -34,7 +34,12 @@ public class Main extends JavaPlugin {
 
         this.mysql = new MySQL();
 
-        this.mysql.openConnection();
+        if(!this.mysql.openConnection()){
+            getLogger().severe("Could not connect to the MySQL database. Disabling MinecraftStatistics. " +
+                    "Please verify the mysql settings in config.yml and that the database supports TLS (sslMode=REQUIRED).");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         createDatabase();
 
         String query = "UPDATE " + MySQL.table + " SET is_online=0";
